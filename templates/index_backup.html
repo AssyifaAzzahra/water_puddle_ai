@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadVision AI | Politeknik Caltex Riau</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-road"></i>
+            </div>
+            <div>
+                <h2>RoadVision<span>AI</span></h2>
+                <small>POLITEKNIK CALTEX RIAU</small>
+            </div>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="image">
+                <i class="fa-solid fa-image"></i>
+                <span>Image Detection</span>
+            </button>
+
+            <button class="nav-item" data-page="camera">
+                <i class="fa-solid fa-video"></i>
+                <span>Real-time Camera</span>
+            </button>
+
+            <button class="nav-item" data-page="history">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Detection History</span>
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Analytics</span>
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-indicator"></div>
+                <div>
+                    <strong>AI System Online</strong>
+                    <small>YOLO11n ONNX · CPU</small>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <strong>RoadVision AI</strong>
+                <span>Politeknik Caltex Riau</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menuToggle" class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Home <i class="fa-solid fa-chevron-right"></i>
+                        <span id="breadcrumb">Dashboard</span>
+                    </div>
+                    <p class="topbar-subtitle">AI-Based Road Damage Detection System</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="profile">
+                    <div class="profile-icon">RV</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>RoadVision AI</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>Dashboard</h1>
+                        <p>Monitoring deteksi kerusakan jalan secara cerdas.</p>
+                    </div>
+                    <button class="button button-primary" onclick="navigate('image')">
+                        <i class="fa-solid fa-plus"></i> New Detection
+                    </button>
+                </div>
+
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <span>ROADVISION AI SYSTEM</span>
+                        <h2>Smart Road Detection<br>Powered by Artificial Intelligence</h2>
+                        <p>Identifikasi lubang jalan dan genangan air menggunakan teknologi YOLO11n.</p>
+                        <button class="button button-white" onclick="navigate('camera')">
+                            <i class="fa-solid fa-video"></i> Start Live Detection
+                        </button>
+                    </div>
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-road"></i>
+                    </div>
+                    <div class="banner-decoration"></div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Detection Statistics</h2>
+                        <p>Ringkasan hasil deteksi keseluruhan.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Objects</span>
+                            <div class="stat-icon teal"><i class="fa-solid fa-bullseye"></i></div>
+                        </div>
+                        <h2 id="totalStat">0</h2>
+                        <small>Total objek terdeteksi</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pothole</span>
+                            <div class="stat-icon red"><i class="fa-solid fa-road"></i></div>
+                        </div>
+                        <h2 id="potholeStat">0</h2>
+                        <small>Lubang pada permukaan jalan</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Water Puddle</span>
+                            <div class="stat-icon blue"><i class="fa-solid fa-droplet"></i></div>
+                        </div>
+                        <h2 id="puddleStat">0</h2>
+                        <small>Genangan air terdeteksi</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Average Inference</span>
+                            <div class="stat-icon purple"><i class="fa-solid fa-bolt"></i></div>
+                        </div>
+                        <h2 id="inferenceStat">0 ms</h2>
+                        <small>Rata-rata waktu inferensi</small>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Detection Activity</h3>
+                                <p>Aktivitas deteksi berdasarkan riwayat.</p>
+                            </div>
+                            <span class="panel-tag">HISTORY</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel recent-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Detection</h3>
+                                <p>Hasil deteksi terakhir.</p>
+                            </div>
+                            <button class="text-button" onclick="navigate('history')">View All</button>
+                        </div>
+                        <div id="recentList" class="recent-list">
+                            <div class="empty-state">Belum ada riwayat deteksi.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IMAGE DETECTION -->
+            <section class="page" id="page-image">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">AI ANALYSIS</span>
+                        <h1>Image Detection</h1>
+                        <p>Unggah gambar untuk mendeteksi pothole dan genangan air.</p>
+                    </div>
+                    <span class="model-badge"><i class="fa-solid fa-microchip"></i> YOLO11n ONNX</span>
+                </div>
+
+                <div class="detection-layout">
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Upload Image</h3>
+                                <p>Pilih gambar jalan yang akan dianalisis.</p>
+                            </div>
+                            <i class="fa-solid fa-cloud-arrow-up heading-icon"></i>
+                        </div>
+
+                        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                        <div class="drop-zone" id="dropZone">
+                            <div id="uploadPlaceholder">
+                                <div class="upload-icon">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <h3>Drag and drop your image</h3>
+                                <p>atau pilih gambar dari perangkat kamu</p>
+                                <button type="button" class="button button-outline" id="browseBtn">
+                                    <i class="fa-solid fa-folder-open"></i> Browse Image
+                                </button>
+                                <small>JPG, PNG, WEBP · Maksimal 10 MB</small>
+                            </div>
+
+                            <div id="previewWrapper" class="hidden">
+                                <img id="inputPreview" alt="Input preview">
+                                <div class="file-info">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span id="fileName"></span>
+                                    <button id="removeImage" type="button" class="icon-button">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-row">
+                            <button id="detectBtn" class="button button-primary" disabled>
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                Start Detection
+                            </button>
+                            <button id="resetBtn" class="button button-light">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Detection Result</h3>
+                                <p>Hasil analisis model AI.</p>
+                            </div>
+                            <span id="resultStatus" class="status-badge">Waiting</span>
+                        </div>
+
+                        <div class="result-preview" id="resultPreview">
+                            <div class="empty-result">
+                                <i class="fa-solid fa-microscope"></i>
+                                <h3>Detection Result</h3>
+                                <p>Hasil gambar akan muncul di sini.</p>
+                            </div>
+                        </div>
+
+                        <div class="result-stats">
+                            <div><span>Total</span><strong id="resultTotal">0</strong></div>
+                            <div><span>Pothole</span><strong id="resultPothole">0</strong></div>
+                            <div><span>Genangan</span><strong id="resultPuddle">0</strong></div>
+                            <div><span>Inference</span><strong id="resultTime">0 ms</strong></div>
+                        </div>
+
+                        <div class="detail-heading">Detection Details</div>
+                        <div id="detectionDetails" class="detection-details">
+                            <p class="muted">Belum ada hasil deteksi.</p>
+                        </div>
+
+                        <button id="downloadBtn" class="button button-primary button-full" disabled>
+                            <i class="fa-solid fa-download"></i> Download Result
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REALTIME CAMERA -->
+            <section class="page" id="page-camera">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">LIVE MONITORING</span>
+                        <h1>Real-time Camera</h1>
+                        <p>Deteksi otomatis langsung dari kamera perangkat.</p>
+                    </div>
+                    <span class="model-badge"><i class="fa-solid fa-microchip"></i> ONNX LIVE AI</span>
+                </div>
+
+                <div class="camera-layout">
+
+                    <div class="panel camera-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Live Camera Feed</h3>
+                                <p>Kamera dengan deteksi AI otomatis.</p>
+                            </div>
+                            <span id="cameraStatus" class="status-badge offline">OFFLINE</span>
+                        </div>
+
+                        <div class="camera-screen">
+                            <div id="cameraPlaceholder" class="camera-placeholder">
+                                <i class="fa-solid fa-video"></i>
+                                <h3>Camera is Offline</h3>
+                                <p>Tekan Start Camera untuk memulai deteksi.</p>
+                            </div>
+
+                            <div class="video-wrapper">
+                                <video id="cameraVideo" autoplay muted playsinline class="hidden"></video>
+                                <canvas id="cameraOverlay" class="hidden"></canvas>
+                            </div>
+
+                            <canvas id="cameraCanvas" hidden></canvas>
+                        </div>
+
+                        <div class="camera-controls">
+                            <button id="startCamera" class="button button-primary">
+                                <i class="fa-solid fa-play"></i> Start Camera
+                            </button>
+
+                            <button id="stopCamera" class="button button-danger" disabled>
+                                <i class="fa-solid fa-stop"></i> Stop Camera
+                            </button>
+
+                            <span class="live-indicator">
+                                <span></span> Automatic Detection
+                            </span>
+                        </div>
+
+                        <div class="camera-info">
+                            <div><i class="fa-solid fa-clock"></i> Session: <strong id="cameraClock">00:00:00</strong></div>
+                            <div><i class="fa-solid fa-microchip"></i> Model: <strong>YOLO11n ONNX</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="camera-side">
+
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Live Statistics</h3>
+                                    <p>Hasil frame terakhir.</p>
+                                </div>
+                                <span class="live-dot"></span>
+                            </div>
+
+                            <div class="camera-stats">
+                                <div class="camera-stat">
+                                    <span>Total Objects</span>
+                                    <strong id="cameraTotal">0</strong>
+                                </div>
+                                <div class="camera-stat">
+                                    <span>Pothole</span>
+                                    <strong class="red-text" id="cameraPothole">0</strong>
+                                </div>
+                                <div class="camera-stat">
+                                    <span>Water Puddle</span>
+                                    <strong class="teal-text" id="cameraPuddle">0</strong>
+                                </div>
+                                <div class="camera-stat">
+                                    <span>Inference</span>
+                                    <strong id="cameraTime">0 ms</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel camera-guide">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Detection Information</h3>
+                                    <p>Kategori objek yang dikenali.</p>
+                                </div>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-color red-bg"></span>
+                                <div><strong>Pothole</strong><small>Lubang pada permukaan jalan</small></div>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color teal-bg"></span>
+                                <div><strong>Water Puddle</strong><small>Genangan air pada permukaan jalan</small></div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Detection Engine</h3>
+                                    <p>Status pemrosesan.</p>
+                                </div>
+                            </div>
+                            <div class="engine-info">
+                                <div><span>Model</span><strong>YOLO11n</strong></div>
+                                <div><span>Format</span><strong>ONNX</strong></div>
+                                <div><span>Device</span><strong>CPU</strong></div>
+                                <div><span>Input Size</span><strong>640 × 640</strong></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORY -->
+            <section class="page" id="page-history">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RECORD MANAGEMENT</span>
+                        <h1>Detection History</h1>
+                        <p>Daftar seluruh aktivitas deteksi gambar.</p>
+                    </div>
+                    <button class="button button-primary" id="exportHistory">
+                        <i class="fa-solid fa-file-export"></i> Export CSV
+                    </button>
+                </div>
+
+                <div class="stats-grid history-stats">
+                    <div class="stat-card"><span>Total Records</span><h2 id="historyRecords">0</h2></div>
+                    <div class="stat-card"><span>Total Pothole</span><h2 id="historyPotholes">0</h2></div>
+                    <div class="stat-card"><span>Total Genangan</span><h2 id="historyPuddles">0</h2></div>
+                    <div class="stat-card"><span>Average Time</span><h2 id="historyAverage">0 ms</h2></div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-toolbar">
+                        <div>
+                            <h3>Detection Records</h3>
+                            <p>Riwayat deteksi gambar yang tersimpan.</p>
+                        </div>
+                        <div class="toolbar-actions">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input id="historySearch" type="search" placeholder="Search filename...">
+                            </div>
+                            <button id="clearHistory" class="button button-light">
+                                <i class="fa-solid fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Filename / Date</th>
+                                    <th>Total</th>
+                                    <th>Pothole</th>
+                                    <th>Genangan</th>
+                                    <th>Inference</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody">
+                                <tr><td colspan="7" class="table-empty">Belum ada data.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="page" id="page-analytics">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">DATA INSIGHTS</span>
+                        <h1>Analytics</h1>
+                        <p>Analisis statistik objek yang berhasil dideteksi.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><span>Total Objects</span><h2 id="analyticsTotal">0</h2></div>
+                    <div class="stat-card"><span>Pothole Distribution</span><h2 id="analyticsPothole">0%</h2></div>
+                    <div class="stat-card"><span>Puddle Distribution</span><h2 id="analyticsPuddle">0%</h2></div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Detection Trend</h3><p>Tren hasil deteksi.</p></div></div>
+                        <div class="chart-container"><canvas id="trendChart"></canvas></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Object Distribution</h3><p>Perbandingan kategori objek.</p></div></div>
+                        <div class="chart-container"><canvas id="distributionChart"></canvas></div>
+                    </div>
+                    <div class="panel analytics-wide">
+                        <div class="panel-heading"><div><h3>Category Comparison</h3><p>Jumlah objek per kategori.</p></div></div>
+                        <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="page-settings">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">CONFIGURATION</span>
+                        <h1>Settings</h1>
+                        <p>Informasi konfigurasi sistem RoadVision AI.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Model Configuration</h3><p>Informasi model deteksi.</p></div></div>
+                        <div class="engine-info">
+                            <div><span>Model Name</span><strong>YOLO11n</strong></div>
+                            <div><span>Model Format</span><strong>ONNX</strong></div>
+                            <div><span>Input Size</span><strong>640 × 640</strong></div>
+                            <div><span>Device</span><strong>CPU</strong></div>
+                            <div><span>Confidence Threshold</span><strong>0.25</strong></div>
+                            <div><span>IoU Threshold</span><strong>0.45</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Detection Classes</h3><p>Kategori yang digunakan.</p></div></div>
+                        <div class="legend-item"><span class="legend-color red-bg"></span><div><strong>Class 0 - Pothole</strong><small>Lubang jalan</small></div></div>
+                        <div class="legend-item"><span class="legend-color teal-bg"></span><div><strong>Class 1 - Puddle</strong><small>Genangan air</small></div></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Application Information</h3><p>Informasi aplikasi.</p></div></div>
+                        <div class="engine-info">
+                            <div><span>Application</span><strong>RoadVision AI</strong></div>
+                            <div><span>Institution</span><strong>Politeknik Caltex Riau</strong></div>
+                            <div><span>Backend</span><strong>Python Flask</strong></div>
+                            <div><span>Computer Vision</span><strong>OpenCV</strong></div>
+                            <div><span>Inference Runtime</span><strong>ONNX Runtime</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 RoadVision AI · Politeknik Caltex Riau</span>
+                <span>Powered by YOLO11n ONNX</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage"></span>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

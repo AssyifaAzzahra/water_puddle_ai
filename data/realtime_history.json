@@ -1,0 +1,421 @@
+[
+  {
+    "id": "3e9c7065e4734347a2f68146c7719018",
+    "filename": "realtime_2a4cca0125cd474f93512b691bfeb30e.jpg",
+    "image": "/static/captures/realtime_2a4cca0125cd474f93512b691bfeb30e.jpg",
+    "date": "2026-12-04T15:28:52.739386+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 21.13,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.2988,
+        "confidence_percent": 29.88,
+        "bbox": [
+          29,
+          310,
+          113,
+          376
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c7c6c3c9d35b430e98d8e247f0010b9c",
+    "filename": "realtime_a0fecac571a647f0979cc7521eca9c00.jpg",
+    "image": "/static/captures/realtime_a0fecac571a647f0979cc7521eca9c00.jpg",
+    "date": "2026-12-04T15:28:46.190268+07:00",
+    "total": 1,
+    "pothole": 0,
+    "puddle": 1,
+    "inference": 19.61,
+    "detections": [
+      {
+        "class": "puddle",
+        "confidence": 0.3542,
+        "confidence_percent": 35.42,
+        "bbox": [
+          101,
+          39,
+          639,
+          479
+        ]
+      }
+    ]
+  },
+  {
+    "id": "813be0cbde45481a8e5a81d65f4bdcc9",
+    "filename": "realtime_e5ab8caa68bf42d6a7b231bbab857bf7.jpg",
+    "image": "/static/captures/realtime_e5ab8caa68bf42d6a7b231bbab857bf7.jpg",
+    "date": "2026-12-04T15:28:09.795720+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 20.56,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.3553,
+        "confidence_percent": 35.53,
+        "bbox": [
+          368,
+          363,
+          440,
+          479
+        ]
+      }
+    ]
+  },
+  {
+    "id": "693c7f5134024e21916fd2177c943080",
+    "filename": "realtime_ca3694374676499d8dcbf22676999ddc.jpg",
+    "image": "/static/captures/realtime_ca3694374676499d8dcbf22676999ddc.jpg",
+    "date": "2026-12-04T15:28:03.787765+07:00",
+    "total": 4,
+    "pothole": 2,
+    "puddle": 2,
+    "inference": 19.7,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.678,
+        "confidence_percent": 67.8,
+        "bbox": [
+          478,
+          341,
+          589,
+          440
+        ]
+      },
+      {
+        "class": "pothole",
+        "confidence": 0.51,
+        "confidence_percent": 51.0,
+        "bbox": [
+          270,
+          220,
+          333,
+          279
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.3849,
+        "confidence_percent": 38.49,
+        "bbox": [
+          489,
+          170,
+          565,
+          222
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.3433,
+        "confidence_percent": 34.33,
+        "bbox": [
+          82,
+          214,
+          165,
+          258
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d0a2d426842f408db847793a8134ea43",
+    "filename": "realtime_6d7b95234e5d4b2d8fbb3f795b938cb2.jpg",
+    "image": "/static/captures/realtime_6d7b95234e5d4b2d8fbb3f795b938cb2.jpg",
+    "date": "2026-12-04T15:27:58.773649+07:00",
+    "total": 3,
+    "pothole": 3,
+    "puddle": 0,
+    "inference": 23.05,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.6373,
+        "confidence_percent": 63.73,
+        "bbox": [
+          579,
+          107,
+          639,
+          181
+        ]
+      },
+      {
+        "class": "pothole",
+        "confidence": 0.4124,
+        "confidence_percent": 41.24,
+        "bbox": [
+          521,
+          116,
+          573,
+          173
+        ]
+      },
+      {
+        "class": "pothole",
+        "confidence": 0.3335,
+        "confidence_percent": 33.35,
+        "bbox": [
+          573,
+          304,
+          617,
+          359
+        ]
+      }
+    ]
+  },
+  {
+    "id": "07328bd2d49e4773beb2c8cb2c01c9ff",
+    "filename": "realtime_37c338b57f07478cab0781740080651c.jpg",
+    "image": "/static/captures/realtime_37c338b57f07478cab0781740080651c.jpg",
+    "date": "2026-12-04T15:27:38.690258+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 21.35,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.6085,
+        "confidence_percent": 60.85,
+        "bbox": [
+          69,
+          275,
+          113,
+          331
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b6d88b5428dd4fc1bd2d1512164d97c1",
+    "filename": "realtime_f6744e09f3f64e0fb9fd0d07e40eb9ad.jpg",
+    "image": "/static/captures/realtime_f6744e09f3f64e0fb9fd0d07e40eb9ad.jpg",
+    "date": "2026-12-04T15:27:21.554421+07:00",
+    "total": 5,
+    "pothole": 2,
+    "puddle": 3,
+    "inference": 22.01,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.5672,
+        "confidence_percent": 56.72,
+        "bbox": [
+          99,
+          285,
+          143,
+          338
+        ]
+      },
+      {
+        "class": "pothole",
+        "confidence": 0.3951,
+        "confidence_percent": 39.51,
+        "bbox": [
+          574,
+          428,
+          639,
+          479
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.8272,
+        "confidence_percent": 82.72,
+        "bbox": [
+          379,
+          274,
+          495,
+          345
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.8098,
+        "confidence_percent": 80.98,
+        "bbox": [
+          151,
+          288,
+          343,
+          404
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.4385,
+        "confidence_percent": 43.85,
+        "bbox": [
+          179,
+          215,
+          335,
+          272
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fbdac0cd33f94cae874637fef0d8ead6",
+    "filename": "realtime_939e6fc7ecd4426a9d590b42af157a80.jpg",
+    "image": "/static/captures/realtime_939e6fc7ecd4426a9d590b42af157a80.jpg",
+    "date": "2026-12-04T15:27:16.534644+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 25.76,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.3129,
+        "confidence_percent": 31.29,
+        "bbox": [
+          507,
+          260,
+          570,
+          330
+        ]
+      }
+    ]
+  },
+  {
+    "id": "97d2f9894ffa4d62beb415fb67f67104",
+    "filename": "realtime_14e20e8c1641431cbc5e836edee12682.jpg",
+    "image": "/static/captures/realtime_14e20e8c1641431cbc5e836edee12682.jpg",
+    "date": "2026-12-04T15:26:33.352659+07:00",
+    "total": 5,
+    "pothole": 0,
+    "puddle": 5,
+    "inference": 19.44,
+    "detections": [
+      {
+        "class": "puddle",
+        "confidence": 0.6164,
+        "confidence_percent": 61.64,
+        "bbox": [
+          178,
+          226,
+          436,
+          301
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.5427,
+        "confidence_percent": 54.27,
+        "bbox": [
+          295,
+          382,
+          394,
+          439
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.4575,
+        "confidence_percent": 45.75,
+        "bbox": [
+          359,
+          321,
+          445,
+          366
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.4317,
+        "confidence_percent": 43.17,
+        "bbox": [
+          87,
+          311,
+          203,
+          368
+        ]
+      },
+      {
+        "class": "puddle",
+        "confidence": 0.3409,
+        "confidence_percent": 34.09,
+        "bbox": [
+          275,
+          196,
+          354,
+          234
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f35b4bb40e4e4dbd88b95e4178967602",
+    "filename": "realtime_2418d1d6fb904d53943fd3e794defc10.jpg",
+    "image": "/static/captures/realtime_2418d1d6fb904d53943fd3e794defc10.jpg",
+    "date": "2026-12-04T15:26:28.255722+07:00",
+    "total": 1,
+    "pothole": 0,
+    "puddle": 1,
+    "inference": 20.61,
+    "detections": [
+      {
+        "class": "puddle",
+        "confidence": 0.2598,
+        "confidence_percent": 25.98,
+        "bbox": [
+          349,
+          0,
+          639,
+          467
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11c127657ebd4f989b112a0bff3fae63",
+    "filename": "realtime_1264194aa65944f293de8fd0fc6c6896.jpg",
+    "image": "/static/captures/realtime_1264194aa65944f293de8fd0fc6c6896.jpg",
+    "date": "2026-12-04T15:26:02.207638+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 18.53,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.2556,
+        "confidence_percent": 25.56,
+        "bbox": [
+          153,
+          412,
+          206,
+          479
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0f0e6e25f5d14bf6b5e78c261f9c66de",
+    "filename": "realtime_fbd4f19cddfb4a95b141de65ed212f1a.jpg",
+    "image": "/static/captures/realtime_fbd4f19cddfb4a95b141de65ed212f1a.jpg",
+    "date": "2026-12-04T15:25:56.914459+07:00",
+    "total": 1,
+    "pothole": 1,
+    "puddle": 0,
+    "inference": 32.84,
+    "detections": [
+      {
+        "class": "pothole",
+        "confidence": 0.5077,
+        "confidence_percent": 50.77,
+        "bbox": [
+          326,
+          81,
+          416,
+          160
+        ]
+      }
+    ]
+  }
+]
