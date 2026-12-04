@@ -1,0 +1,9 @@
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
+from app import app
+
+app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
