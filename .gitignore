@@ -5,3 +5,27 @@ runs/
 datasets/
 *.zip
 .DS_Store
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset dan training
+Water Puddles.v1i.yolov11/
+Water Puddles.yolo_detection/
+runs/
+datasets/
+test_images/
+
+# Hasil penggunaan aplikasi
+static/captures/
+static/uploads/
+static/results/
+
+# Environment secrets
+.env
+.env.*
+
+# Histori deteksi lokal
+data/realtime_history.json
