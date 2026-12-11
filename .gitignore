@@ -29,3 +29,4 @@ static/results/
 
 # Histori deteksi lokal
 data/realtime_history.json
+*:Zone.Identifier
